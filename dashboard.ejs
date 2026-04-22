@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0f172a; color: #f8fafc; display: flex; height: 100vh; overflow: hidden; }
+
+        /* Sidebar Style */
+        .sidebar { width: 260px; background: #1e293b; border-right: 1px solid #334155; display: flex; flex-direction: column; padding: 20px; }
+        .logo { font-size: 24px; font-weight: bold; color: #38bdf8; margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+        .nav-links { list-style: none; flex-grow: 1; }
+        .nav-links li { padding: 15px; margin-bottom: 5px; border-radius: 8px; cursor: pointer; transition: 0.3s; color: #94a3b8; }
+        .nav-links li:hover, .nav-links li.active { background: #334155; color: #38bdf8; }
+        .nav-links i { margin-right: 10px; width: 20px; }
+
+        /* Main Content */
+        .main-content { flex-grow: 1; padding: 40px; overflow-y: auto; }
+        .welcome-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 30px; border-radius: 20px; border: 1px solid #334155; margin-bottom: 30px; }
+        .welcome-card h1 { font-size: 28px; margin-bottom: 10px; }
+        
+        /* AI Search Box */
+        .ai-input-box { position: relative; max-width: 800px; margin: 0 auto; }
+        .ai-input-box input { width: 100%; padding: 20px 60px 20px 25px; border-radius: 15px; border: 1px solid #334155; background: #1e293b; color: white; font-size: 16px; outline: none; box-shadow: 0 0 15px rgba(56, 189, 248, 0.1); }
+        .ai-input-box button { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: #38bdf8; border: none; padding: 10px 15px; border-radius: 10px; cursor: pointer; color: #0f172a; font-weight: bold; }
+
+        /* AI Result Display */
+        .result-container { margin-top: 40px; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .result-card { background: #1e293b; padding: 25px; border-radius: 15px; border-left: 5px solid #38bdf8; animation: slideUp 0.5s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .footer-note { margin-top: 50px; text-align: center; color: #64748b; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><i class="fas fa-brain"></i> AI Learn</div>
+        <ul class="nav-links">
+            <li class="active"><i class="fas fa-home"></i> Home</li>
+            <li><i class="fas fa-book-open"></i> My Courses</li>
+            <li><i class="fas fa-magic"></i> AI Roadmap</li>
+            <li><i class="fas fa-question-circle"></i> Quiz Center</li>
+            <li><i class="fas fa-user-circle"></i> Profile</li>
+        </ul>
+        <div class="nav-links">
+            <li style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</li>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="welcome-card">
+            <h1>Hello, Ready to learn? 👋</h1>
+            <p style="color: #94a3b8;">Apna topic niche likhiye aur hamara AI aapko simplify karke batayega.</p>
+        </div>
+
+        <div class="ai-input-box">
+            <form action="/ask-ai" method="POST">
+                <input type="text" name="question" placeholder="E.g. What is Binary Tree or Explain Loops in JS..." required>
+                <button type="submit"><i class="fas fa-paper-plane"></i> Ask</button>
+            </form>
+        </div>
+
+        <div class="result-container">
+            <% if(locals.answer) { %>
+                <div class="result-card">
+                    <h4 style="margin-bottom: 10px; color: #38bdf8;"><i class="fas fa-robot"></i> AI Response:</h4>
+                    <p style="line-height: 1.6; color: #cbd5e1;"><%= answer %></p>
+                </div>
+            <% } else { %>
+                <div style="text-align: center; color: #475569; margin-top: 60px;">
+                    <i class="fas fa-bolt" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <p>Try asking "What is Recursion?"</p>
+                </div>
+            <% } %>
+        </div>
+
+        <div class="footer-note">
+            Powered by Gemini AI • Build by Nidhi
+        </div>
+    </div>
+
+    <form action="/ask-ai" method="POST">
+        <input type="text" name="question" placeholder="Ask anything about your course...">
+        <button type="submit">Ask AI</button>
+    </form>
+
+    <% if (answer) { %>
+    <div class="response-box">
+        <h3>AI Response:</h3>
+        <p><%= answer %></p>
+    </div>
+    <% } %>
+
+</body>
+</html>

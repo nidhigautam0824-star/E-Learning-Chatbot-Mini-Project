@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            background: #f4f6f9;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            animation: slideIn 0.6s ease;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+            width: 100%;
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        /* Cards */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.03);
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #555;
+        }
+
+        .card p {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #667eea;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        .logout {
+            background: #ff4b5c;
+        }
+
+        .logout:hover {
+            background: #e63946;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>⚙️ Admin</h2>
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="#">👥 Users</a>
+    <a href="#">📊 Reports</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <h1>🚀 Admin Panel</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Users</h3>
+            <p>120</p>
+        </div>
+
+        <div class="card">
+            <h3>Active Sessions</h3>
+            <p>45</p>
+        </div>
+
+        <div class="card">
+            <h3>Admins</h3>
+            <p>5</p>
+        </div>
+    </div>
+
+    <a href="/dashboard" class="btn">⬅ Back to Dashboard</a>
+    <a href="/logout" class="btn logout">Logout</a>
+
+</div>
+
+</body>
+</html>
+
+admin.js
